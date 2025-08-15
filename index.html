@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional AI Logo Maker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for better look and feel */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* Custom scrollbar for logo display */
+        #logo-display-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+        #logo-display-grid::-webkit-scrollbar-track {
+            background: #2d3748; /* gray-800 */
+        }
+        #logo-display-grid::-webkit-scrollbar-thumb {
+            background: #4a5568; /* gray-600 */
+            border-radius: 4px;
+        }
+        #logo-display-grid::-webkit-scrollbar-thumb:hover {
+            background: #718096; /* gray-500 */
+        }
+    </style>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+    <!-- Background Gradients & Patterns -->
+    <div class="absolute inset-0 -z-10 h-full w-full bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
+    <div class="absolute top-0 left-0 -z-10 h-1/3 w-full bg-gradient-to-b from-teal-900/50 to-transparent"></div>
+
+    <!-- Header -->
+    <header class="text-center py-8 md:py-12 flex-shrink-0">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-400">
+            Professional AI Logo Maker
+        </h1>
+        <p class="text-gray-400 mt-2 max-w-2xl mx-auto">
+            Generate endless, meaningful logo concepts and download them for professional use.
+        </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 pb-12 flex-grow flex">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
+            
+            <!-- Form Section -->
+            <div class="lg:col-span-4">
+                <div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700 h-full flex flex-col">
+                    <h2 class="text-2xl font-bold text-white mb-6">Create Your Logo</h2>
+                    <form id="logo-form" class="space-y-4 flex-grow flex flex-col">
+                        <div>
+                            <label for="companyName" class="block text-sm font-medium text-gray-300 mb-1">Company Name</label>
+                            <input type="text" id="companyName" name="companyName" value="Nexa" class="w-full bg-gray-900/70 border border-gray-600 text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition" placeholder="e.g., QuantumLeap">
+                        </div>
+                        <div>
+                            <label for="slogan" class="block text-sm font-medium text-gray-300 mb-1">Slogan (Optional)</label>
+                            <input type="text" id="slogan" name="slogan" value="Next Generation Solutions" class="w-full bg-gray-900/70 border border-gray-600 text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition" placeholder="e.g., Building Tomorrow's Solutions">
+                        </div>
+                        <div>
+                            <label for="brandKeywords" class="block text-sm font-medium text-gray-300 mb-1">Brand Keywords</label>
+                            <input type="text" id="brandKeywords" name="brandKeywords" value="Future, Tech, Speed" class="w-full bg-gray-900/70 border border-gray-600 text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition" placeholder="e.g., Bold, Modern, SaaS">
+                        </div>
+                        <div>
+                            <label for="wordMeanings" class="block text-sm font-medium text-gray-300 mb-1">Symbolism & Meaning</label>
+                            <textarea id="wordMeanings" name="wordMeanings" rows="2" class="w-full bg-gray-900/70 border border-gray-600 text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition" placeholder="e.g., Quantum = 'A leap forward'">Nexa = 'The next generation'</textarea>
+                        </div>
+                        <div class="flex-grow flex flex-col">
+                            <label for="prompt" class="block text-sm font-medium text-gray-300 mb-1">Style Command (Be Specific!)</label>
+                            <textarea id="prompt" name="prompt" rows="2" class="w-full bg-gray-900/70 border border-gray-600 text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition flex-grow" placeholder="e.g., Make the letter 'A' into a mountain peak">Make the letter N look like a lightning bolt</textarea>
+                        </div>
+                        <button type="submit" id="generate-btn" class="w-full flex items-center justify-center bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold py-3 px-4 rounded-lg hover:from-teal-600 hover:to-cyan-600 focus:outline-none focus:ring-4 focus:ring-cyan-500/50 transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105">
+                            <!-- Button content will be set by JS -->
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Display Section -->
+            <div class="lg:col-span-8">
+                <div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-gray-700 h-full flex flex-col">
+                    <div id="display-header" class="flex-shrink-0 flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-white">Generated Logos (<span id="logo-count">0</span>)</h3>
+                        <div id="display-controls" class="hidden items-center gap-2">
+                            <button id="generate-more-btn" class="flex items-center bg-gray-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-gray-600 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5"><path d="M3 2v6h6"/><path d="M21 12A9 9 0 0 0 6 5.3L3 8"/><path d="M21 22v-6h-6"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/></svg>More
+                            </button>
+                            <button id="clear-btn" class="flex items-center bg-red-800/50 text-red-300 font-semibold py-2 px-4 rounded-lg hover:bg-red-800/80 transition disabled:opacity-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div id="logo-display-container" class="flex-grow overflow-y-auto pr-2 -mr-2">
+                        <!-- Logos will be injected here by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="logo-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-50 p-4">
+        <div class="bg-gray-800 rounded-2xl shadow-2xl w-full max-w-2xl p-6 border border-gray-700 relative" id="modal-content">
+            <button id="modal-close-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="aspect-square bg-white rounded-lg flex items-center justify-center p-4 border border-gray-700">
+                    <img id="modal-img" src="" alt="Selected Logo" class="max-w-full max-h-full object-contain" />
+                </div>
+                <div class="flex flex-col justify-center">
+                    <h3 class="text-2xl font-bold text-white mb-4">Download Options</h3>
+                    <p class="text-gray-400 mb-6">Download your logo as a high-resolution PNG, ready for professional use.</p>
+                    <div class="space-y-3">
+                        <button id="download-white-btn" class="w-full flex items-center justify-center gap-2 bg-gray-200 text-black font-bold py-3 px-4 rounded-lg hover:bg-white transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>White Page (Professional)
+                        </button>
+                        <button id="download-transparent-btn" class="w-full flex items-center justify-center gap-2 bg-gray-700 text-white font-bold py-3 px-4 rounded-lg hover:bg-gray-600 transition">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>Transparent BG
+                        </button>
+                        <button id="download-dark-btn" class="w-full flex items-center justify-center gap-2 bg-gray-900 text-white font-bold py-3 px-4 rounded-lg hover:bg-black transition border border-gray-600">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>Dark BG
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Elements ---
+            const form = document.getElementById('logo-form');
+            const generateBtn = document.getElementById('generate-btn');
+            const displayContainer = document.getElementById('logo-display-container');
+            const displayControls = document.getElementById('display-controls');
+            const generateMoreBtn = document.getElementById('generate-more-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const logoCountSpan = document.getElementById('logo-count');
+            
+            const modal = document.getElementById('logo-modal');
+            const modalContent = document.getElementById('modal-content');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalImg = document.getElementById('modal-img');
+            
+            const downloadWhiteBtn = document.getElementById('download-white-btn');
+            const downloadTransparentBtn = document.getElementById('download-transparent-btn');
+            const downloadDarkBtn = document.getElementById('download-dark-btn');
+
+            // --- State Variables ---
+            let logos = [];
+            let isLoading = false;
+            let lastFormData = null;
+
+            // --- Templates for Dynamic Content ---
+            const generateBtnContent = {
+                idle: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-5 w-5"><path d="M9.94 18.22c-1.51.63-3.09.39-4.24-.76-1.15-1.15-1.39-2.73-.76-4.24l.1-.24a3.13 3.13 0 0 1 4.38-4.38l.24.1c1.51.63 3.09.39 4.24-.76 1.15-1.15 1.39-2.73.76-4.24a1 1 0 0 0-1.62-.38l-.13.13a3.13 3.13 0 0 1-4.38 4.38l-.13-.13a1 1 0 0 0-.38-1.62zM21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" /></svg>Generate Logos`,
+                loading: `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Generating...`
+            };
+            const placeholderContent = `
+                <div class="flex-grow flex flex-col items-center justify-center text-center border-2 border-dashed border-gray-700 rounded-lg h-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-8 w-8 text-gray-500"><path d="M9.94 18.22c-1.51.63-3.09.39-4.24-.76-1.15-1.15-1.39-2.73-.76-4.24l.1-.24a3.13 3.13 0 0 1 4.38-4.38l.24.1c1.51.63 3.09.39 4.24-.76 1.15-1.15 1.39-2.73.76-4.24a1 1 0 0 0-1.62-.38l-.13.13a3.13 3.13 0 0 1-4.38 4.38l-.13-.13a1 1 0 0 0-.38-1.62zM21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" /></svg>
+                    <h3 class="text-xl font-semibold text-white mt-4">Your Logos Will Appear Here</h3>
+                    <p class="text-gray-400 mt-2">Fill out the form to start generating.</p>
+                </div>`;
+            
+            // --- Functions ---
+
+            /**
+             * Updates the UI based on the current loading state.
+             * @param {boolean} loading - The new loading state.
+             */
+            const setLoadingState = (loading) => {
+                isLoading = loading;
+                generateBtn.disabled = isLoading;
+                generateMoreBtn.disabled = isLoading;
+                clearBtn.disabled = isLoading;
+                generateBtn.innerHTML = isLoading ? generateBtnContent.loading : generateBtnContent.idle;
+            };
+
+            /**
+             * Renders logos, placeholders, or loading indicators in the display area.
+             */
+            const renderDisplay = () => {
+                displayContainer.innerHTML = ''; // Clear previous content
+                logoCountSpan.textContent = logos.length;
+
+                if (logos.length > 0) {
+                    displayControls.classList.remove('hidden');
+                    displayControls.classList.add('flex');
+                } else {
+                    displayControls.classList.add('hidden');
+                    displayControls.classList.remove('flex');
+                }
+
+                if (logos.length === 0 && !isLoading) {
+                    displayContainer.innerHTML = placeholderContent;
+                    return;
+                }
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-6';
+                
+                logos.forEach(logoSrc => {
+                    const logoWrapper = document.createElement('div');
+                    logoWrapper.className = "group aspect-square bg-white p-4 rounded-2xl flex items-center justify-center cursor-pointer transition-all duration-300 hover:ring-2 hover:ring-teal-500 hover:scale-105";
+                    logoWrapper.addEventListener('click', () => openModal(logoSrc));
+                    
+                    logoWrapper.innerHTML = `
+                        <img src="${logoSrc}" alt="Generated Logo" class="max-w-full max-h-full object-contain" />
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl pointer-events-none">
+                            <p class="text-white font-bold">View & Download</p>
+                        </div>
+                    `;
+                    grid.appendChild(logoWrapper);
+                });
+
+                if (isLoading) {
+                    for (let i = 0; i < 4; i++) {
+                        const loader = document.createElement('div');
+                        loader.className = 'aspect-square bg-white rounded-2xl animate-pulse';
+                        grid.appendChild(loader);
+                    }
+                }
+                
+                displayContainer.appendChild(grid);
+            };
+
+            /**
+             * Generates images using the API with exponential backoff.
+             * @param {string} prompt - The prompt for image generation.
+             * @returns {Promise<Array<string>>} - A promise that resolves to an array of base64 image strings.
+             */
+            const generateImagesAPI = async (prompt) => {
+                const apiKey = ""; // API key is injected by the environment
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+                const payload = { instances: [{ prompt }], parameters: { "sampleCount": 4 } };
+
+                let attempt = 0;
+                const maxAttempts = 5;
+                const initialDelay = 1000;
+
+                while (attempt < maxAttempts) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                        const result = await response.json();
+                        if (result.predictions && result.predictions.length > 0) {
+                            return result.predictions.map(p => `data:image/png;base64,${p.bytesBase64Encoded}`);
+                        } else {
+                            throw new Error("API returned no predictions.");
+                        }
+                    } catch (error) {
+                        console.error(`Attempt ${attempt + 1} failed:`, error.message);
+                        attempt++;
+                        if (attempt >= maxAttempts) throw new Error("Failed to generate logos after multiple attempts.");
+                        const delay = initialDelay * Math.pow(2, attempt);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    }
+                }
+            };
+            
+            /**
+             * Handles the main logo generation logic.
+             * @param {boolean} isNew - True if it's a new generation, false if adding more.
+             */
+            const handleGenerate = async (isNew) => {
+                setLoadingState(true);
+                if (isNew) {
+                    logos = [];
+                }
+                renderDisplay(); // Show loading state
+
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+                lastFormData = data;
+
+                const professionalPrompt = `
+                    Create a professional, modern, and memorable logo for a company named "${data.companyName}".
+                    ${data.slogan ? `The company slogan is "${data.slogan}". Incorporate it subtly if it fits the design.` : ''}
+                    The brand's core identity is: ${data.brandKeywords}.
+                    ${data.wordMeanings ? `**Crucial Symbolism & Meaning:** To guide the design, understand the meaning behind these words: ${data.wordMeanings}. This context is vital for creating a meaningful icon.` : ''}
+                    **Mandatory Design Command:** The user has provided a specific style command: "${data.prompt}". You MUST follow this command precisely. This is not a suggestion, it is a requirement.
+                    **Strict Background Rule:** The logo MUST be generated on a plain, solid, pure white background (#FFFFFF). DO NOT add any other objects, scenes, or landscapes. The output should be ONLY the logo itself.
+                    **Final Output Requirements:** The final logo must be a clean, simple, vector-style graphic suitable for professional branding.
+                `.trim().replace(/\s+/g, ' ');
+
+                try {
+                    const generatedImages = await generateImagesAPI(professionalPrompt);
+                    logos = [...logos, ...generatedImages];
+                } catch (error) {
+                    displayContainer.innerHTML = `<div class="flex-grow flex flex-col items-center justify-center text-center"><h3 class="text-xl font-semibold text-red-400">An Error Occurred</h3><p class="text-gray-400 mt-2">${error.message}</p></div>`;
+                } finally {
+                    setLoadingState(false);
+                    renderDisplay();
+                }
+            };
+
+            /**
+             * Opens the modal with the selected logo.
+             * @param {string} logoSrc - The base64 source of the logo.
+             */
+            const openModal = (logoSrc) => {
+                modalImg.src = logoSrc;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            };
+
+            /**
+             * Closes the modal.
+             */
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                modalImg.src = '';
+            };
+
+            /**
+             * Handles downloading the logo with a specified background.
+             * @param {string} color - The background color ('transparent', '#FFFFFF', etc.).
+             */
+            const downloadWithBackground = (color = 'transparent') => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    const scale = 2; // Higher resolution download
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+
+                    if (color !== 'transparent') {
+                        ctx.fillStyle = color;
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    }
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const link = document.createElement('a');
+                    link.href = canvas.toDataURL('image/png');
+                    link.download = `logo-${color === '#FFFFFF' ? 'white-page' : color}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                };
+                img.src = modalImg.src;
+            };
+
+            // --- Event Listeners ---
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleGenerate(true);
+            });
+
+            generateMoreBtn.addEventListener('click', () => {
+                if (lastFormData) {
+                    handleGenerate(false);
+                }
+            });
+
+            clearBtn.addEventListener('click', () => {
+                logos = [];
+                lastFormData = null;
+                renderDisplay();
+            });
+
+            modal.addEventListener('click', closeModal);
+            modalContent.addEventListener('click', (e) => e.stopPropagation());
+            modalCloseBtn.addEventListener('click', closeModal);
+
+            downloadWhiteBtn.addEventListener('click', () => downloadWithBackground('#FFFFFF'));
+            downloadTransparentBtn.addEventListener('click', () => downloadWithBackground('transparent'));
+            downloadDarkBtn.addEventListener('click', () => downloadWithBackground('#111827'));
+
+            // --- Initial Render ---
+            setLoadingState(false);
+            renderDisplay();
+        });
+    </script>
+</body>
+</html>
+
